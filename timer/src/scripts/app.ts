@@ -35,9 +35,7 @@ const status = $<HTMLElement>("status");
 
 const modeTrigger = $<HTMLButtonElement>("mode-trigger");
 const modePanel = $<HTMLDivElement>("mode-panel");
-const modeTriggerLabel = $<HTMLSpanElement>("mode-trigger-label");
 const modeItems = Array.from(document.querySelectorAll<HTMLElement>(".mode-item"));
-const viewSections = Array.from(document.querySelectorAll<HTMLElement>(".view-section"));
 
 const timerDisplay = $<HTMLElement>("timer-display");
 const timerEyebrow = $<HTMLElement>("timer-eyebrow");
@@ -78,38 +76,22 @@ const persisted = load<Persisted>();
 
 /* ------------------------------------------------------------------ mode */
 
-let mode: Mode = persisted.mode ?? "timer";
+// Each tool is its own page now, so the mode is decided by the server-rendered
+// shell rather than by stored preferences or the URL hash.
+const mode: Mode = (appShell.dataset.mode as Mode | undefined) ?? "timer";
 
-function setMode(next: Mode, options: { focusTrigger?: boolean; playCue?: boolean } = {}) {
-  const changed = mode !== next;
-  mode = next;
+const modeHrefs: Record<Mode, string> = {
+  timer: "/",
+  clock: "/clock/",
+  stopwatch: "/stopwatch/",
+};
 
-  modeItems.forEach((item) => {
-    const active = item.dataset.mode === next;
-    item.classList.toggle("is-active", active);
-    item.setAttribute("aria-selected", active ? "true" : "false");
-  });
-
-  viewSections.forEach((section) => {
-    section.classList.toggle("is-visible", section.dataset.view === next);
-  });
-
-  modeTriggerLabel.textContent = next === "timer" ? "Timer" : next === "clock" ? "Clock" : "Stopwatch";
-  closeMenu();
-  save({ mode: next });
-
-  if (location.hash !== `#${next}`) {
-    history.replaceState(null, "", `#${next}`);
+function goToMode(next: Mode) {
+  if (next === mode) {
+    closeMenu({ restoreFocus: true });
+    return;
   }
-
-  updateDocumentTitle();
-  if (next === "timer") renderTimer();
-  else if (next === "clock") renderClock();
-  else renderStopwatch();
-  updateWakeLock();
-  syncFocusRun();
-  if (changed && options.playCue !== false) playSound("mode");
-  if (options.focusTrigger) modeTrigger.focus();
+  window.location.href = modeHrefs[next];
 }
 
 function openMenu() {
@@ -134,13 +116,6 @@ modeTrigger.addEventListener("click", (event) => {
 
 document.addEventListener("click", () => closeMenu());
 modePanel.addEventListener("click", (event) => event.stopPropagation());
-
-modeItems.forEach((item) => {
-  item.addEventListener("click", () => {
-    const next = item.dataset.mode as Mode | undefined;
-    if (next) setMode(next, { focusTrigger: true });
-  });
-});
 
 modeTrigger.addEventListener("keydown", (event) => {
   if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
@@ -278,6 +253,7 @@ function writeDurationIntoDialog(totalSeconds: number) {
 
 timerSet.addEventListener("click", () => {
   writeDurationIntoDialog(timerDurationSec);
+  playSound("set");
   if (!durationDialog.open) durationDialog.showModal();
 });
 
@@ -456,13 +432,15 @@ fontChips.forEach((chip) => {
   });
 });
 
+const baseTitle = document.title;
+
 function updateDocumentTitle() {
   if (timerFinished) {
-    document.title = "Time's up — Studytimer4you";
+    document.title = "Time's up — Study Timer";
   } else if (mode === "timer" && timerRunning) {
-    document.title = `${formatHMS(timerRemainingMs, false)} — Studytimer4you`;
+    document.title = `${formatHMS(timerRemainingMs, false)} — Study Timer`;
   } else {
-    document.title = "Studytimer4you";
+    document.title = baseTitle;
   }
 }
 
@@ -600,7 +578,7 @@ soundToggle.addEventListener("click", () => {
   soundEnabled = !soundEnabled;
   save({ sound: soundEnabled });
   syncSoundToggle();
-  if (soundEnabled) playSound("apply");
+  if (soundEnabled) playSound("sound-on");
 });
 
 // Browsers only unlock audio inside a gesture. Do it on the first interaction
@@ -654,9 +632,9 @@ document.addEventListener("keydown", (event) => {
     return;
   }
 
-  if (event.key === "1") setMode("timer");
-  else if (event.key === "2") setMode("clock");
-  else if (event.key === "3") setMode("stopwatch");
+  if (event.key === "1") goToMode("timer");
+  else if (event.key === "2") goToMode("clock");
+  else if (event.key === "3") goToMode("stopwatch");
 });
 
 /* ----------------------------------------------------------------- announce */
@@ -676,14 +654,12 @@ function boot() {
   setTickVariant(persisted.tick ?? "glass");
   syncSoundToggle();
 
-  const hash = location.hash.replace("#", "");
-  const initialMode: Mode =
-    hash === "timer" || hash === "clock" || hash === "stopwatch" ? (hash as Mode) : (persisted.mode ?? "timer");
-
-  setMode(initialMode, { playCue: false });
   renderTimer();
   renderClock();
   renderStopwatch();
+  updateWakeLock();
+  syncFocusRun();
+  updateDocumentTitle();
 
   window.setInterval(() => {
     renderTimer();

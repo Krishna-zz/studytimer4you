@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/AppShell.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import { webAppSchema, faqSchema, breadcrumbSchema } from '../lib/seo';
+
+const title = 'Online Clock — Full-Screen Digital Clock | Studytimer4you';
+const description =
+	'A free online clock with 12-hour and 24-hour formats and a clean full-screen mode. Check the time at a glance on any phone, tablet, or desktop.';
+
+const faqs = [
+	{
+		q: 'Is this online clock free?',
+		a: 'Yes. The clock is free to use with no account and no ads. It runs entirely in your browser.',
+	},
+	{
+		q: 'Can I switch between 12-hour and 24-hour time?',
+		a: 'Yes. Use the 12h and 24h buttons under the clock to change the format instantly. Your choice is remembered on the device.',
+	},
+	{
+		q: 'Does the clock show the correct time zone?',
+		a: 'The clock uses your device time and time zone, so it always matches the time your phone or computer shows.',
+	},
+	{
+		q: 'Can I use it as a full-screen clock?',
+		a: 'Yes. Press Focus to hide the interface and show a large, clean clock. Press Escape or double-tap on touch devices to exit.',
+	},
+	{
+		q: 'Why use a browser clock instead of a phone clock?',
+		a: 'A large browser clock is easier to read from across a desk or study space, and it keeps the time visible on a laptop or tablet you are already using.',
+	},
+];
+
+const jsonLd = [
+	webAppSchema({
+		name: 'Studytimer4you — Online Clock',
+		description,
+		path: '/clock/',
+		features: ['12-hour and 24-hour formats', 'Full-screen focus mode', 'Device time zone', 'No sign-up and no ads'],
+	}),
+	faqSchema(faqs),
+	breadcrumbSchema([
+		{ name: 'Home', path: '/' },
+		{ name: 'Clock', path: '/clock/' },
+	]),
+];
+---
+<Layout title={title} description={description} bodyClass="page-tool" jsonLd={jsonLd}>
+	<main id="main">
+		<AppShell mode="clock" />
+
+		<section class="page-content" aria-labelledby="page-title">
+			<div class="container">
+				<p class="eyebrow">CLOCK</p>
+				<h1 id="page-title">Online Clock</h1>
+				<p class="lede">
+					A large, calm digital clock for your desk, kitchen, or study space. Switch between 12-hour and 24-hour
+					time, then go full-screen for a display you can read from across the room.
+				</p>
+
+				<h2>How to use the online clock</h2>
+				<ol>
+					<li><strong>Open the page.</strong> The clock starts immediately using your device time.</li>
+					<li><strong>Pick a format.</strong> Tap 12h or 24h to match how you read the time.</li>
+					<li><strong>Go full-screen.</strong> Press Focus to hide the controls and show a clean display.</li>
+					<li><strong>Exit anytime.</strong> Press Escape, or double-tap on a phone or tablet.</li>
+				</ol>
+
+				<h2>A clock built for study spaces</h2>
+				<p>
+					When you are deep in a study session, checking the time should take a glance, not a search for your phone.
+					A large browser clock keeps the time visible on the laptop or tablet you are already working on, without
+					unlocking a device and inviting notifications.
+				</p>
+				<ul>
+					<li><strong>Exam countdowns.</strong> Keep the time in view while you work through papers.</li>
+					<li><strong>Classroom and library displays.</strong> Turn an old laptop or tablet into a wall clock.</li>
+					<li><strong>Focus sessions.</strong> Pair the clock with a timer or stopwatch for a complete study setup.</li>
+				</ul>
+
+				<h2>More free study tools</h2>
+				<div class="tool-links">
+					<a href="/">Study timer</a>
+					<a href="/stopwatch/">Online stopwatch</a>
+					<a href="/guides/">Study guides</a>
+				</div>
+
+				<Faq items={faqs} />
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>

@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+---
+<Layout
+	title="Page not found | Studytimer4you"
+	description="This page does not exist. Head back to the free study timer, stopwatch, or clock."
+	noindex
+	bodyClass="page-article"
+>
+	<main class="notfound">
+		<p class="eyebrow">404</p>
+		<h1>Page not found</h1>
+		<p class="lede">
+			The page you are looking for does not exist or has moved. Try one of the free study tools instead.
+		</p>
+		<div class="tool-links">
+			<a href="/">Study timer</a>
+			<a href="/stopwatch/">Stopwatch</a>
+			<a href="/clock/">Clock</a>
+			<a href="/guides/">Study guides</a>
+		</div>
+	</main>
+
+	<Footer />
+</Layout>

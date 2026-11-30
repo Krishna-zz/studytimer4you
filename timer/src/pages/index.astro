@@ -1,89 +1,111 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ModeDropdown from '../components/ModeDropdown.astro';
-import TimerPanel from '../components/TimerPanel.astro';
-import ClockPanel from '../components/ClockPanel.astro';
-import StopwatchPanel from '../components/StopwatchPanel.astro';
-import DurationDialog from '../components/DurationDialog.astro';
-import DisplayFontPicker from '../components/DisplayFontPicker.astro';
+import AppShell from '../components/AppShell.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import { webAppSchema, faqSchema, breadcrumbSchema, siteSchema } from '../lib/seo';
+
+const title = 'Online Study Timer — Free Pomodoro Timer | Studytimer4you';
+const description =
+	'A free online study timer with 25/5 Pomodoro presets, a distraction-free focus mode, and a precise countdown. No sign-up and no ads — just focus.';
+
+const faqs = [
+	{
+		q: 'Is this study timer free?',
+		a: 'Yes. Studytimer4you is completely free to use, with no account, no sign-up, and no ads. Open the page and start a session.',
+	},
+	{
+		q: 'Does the timer keep running if I switch tabs or lock my screen?',
+		a: 'Yes. The countdown is based on timestamps, so it stays accurate when you change tabs or minimise the window. In focus mode the site also asks the browser to keep the screen awake where that is supported.',
+	},
+	{
+		q: 'What is the Pomodoro Technique?',
+		a: 'The Pomodoro Technique splits work into focused blocks, usually 25 minutes, followed by a 5-minute break. After four rounds you take a longer break. The 25-minute preset on this page is built for exactly that rhythm.',
+	},
+	{
+		q: 'Can I set a custom duration?',
+		a: 'Yes. Use the Set time button to enter any duration in hours, minutes, and seconds, or pick one of the presets from 5 to 90 minutes. The timer supports up to 99 hours.',
+	},
+	{
+		q: 'Does the timer work offline?',
+		a: 'Once the page has loaded, the timer continues to run without an internet connection. You can keep using the countdown, stopwatch, and clock even if your connection drops.',
+	},
+	{
+		q: 'Are there keyboard shortcuts?',
+		a: 'Yes. Press Space to start or pause, R to reset, F for focus mode, and 1, 2, or 3 to switch between the timer, clock, and stopwatch. Press Escape to leave focus mode.',
+	},
+];
+
+const jsonLd = [
+	siteSchema(),
+	webAppSchema({
+		name: 'Studytimer4you — Online Study Timer',
+		description,
+		path: '/',
+		features: [
+			'25/5 Pomodoro presets',
+			'Custom countdown up to 99 hours',
+			'Distraction-free focus mode',
+			'Precise stopwatch and clock',
+			'No sign-up and no ads',
+		],
+	}),
+	faqSchema(faqs),
+	breadcrumbSchema([{ name: 'Home', path: '/' }]),
+];
 ---
+<Layout title={title} description={description} bodyClass="page-tool" jsonLd={jsonLd}>
+	<main id="main">
+		<AppShell mode="timer" />
 
-<Layout>
-	<div class="app-shell" id="app-shell">
-		<header class="topbar">
-			<div class="topbar-left">
-				<div class="wordmark">Studytimer4you</div>
-			</div>
-			<div class="topbar-center">
-				<ModeDropdown />
-			</div>
-			<div class="topbar-right">
-				<button class="chip-button" id="focus-toggle" type="button" aria-pressed="false" aria-label="Focus mode">
-					<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-						<circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6" fill="none"></circle>
-						<path d="M12 1v6m0 6v10M1 12h6m6 0h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
-					</svg>
-					<span class="focus-label">Focus</span>
-				</button>
-				<button
-					class="chip-button sound-toggle"
-					id="sound-toggle"
-					type="button"
-					aria-pressed="true"
-					aria-label="Mute sounds"
-				>
-					<svg class="sound-on-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-						<path d="M4 9.5h3.5L12 6v12L7.5 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
-						<path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.8 7.8 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
-					</svg>
-					<svg class="sound-off-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-						<path d="M4 9.5h3.5L12 6v12L7.5 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
-						<path d="M16 9.5l4.5 5M20.5 9.5l-4.5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
-					</svg>
-				</button>
-			</div>
-		</header>
+		<section class="page-content" aria-labelledby="page-title">
+			<div class="container">
+				<p class="eyebrow">STUDY TIMER</p>
+				<h1 id="page-title">Online Study Timer</h1>
+				<p class="lede">
+					A quiet, precise study timer for deep work. Pick a preset, press start, and let the countdown keep you
+					honest — with a full-screen focus mode that hides everything else.
+				</p>
 
-		<main class="view-panel">
-			<div class="content-view">
-				<div class="stage">
-					<div class="view-section is-visible" data-view="timer">
-						<TimerPanel />
-					</div>
-					<div class="view-section" data-view="clock">
-						<ClockPanel />
-					</div>
-					<div class="view-section" data-view="stopwatch">
-						<StopwatchPanel />
-					</div>
+				<h2>How to use the study timer</h2>
+				<ol>
+					<li><strong>Choose a duration.</strong> Keep the 25-minute default or open Set time to enter your own.</li>
+					<li><strong>Start the countdown.</strong> Press Start or hit Space. The display stays accurate in any tab.</li>
+					<li><strong>Go distraction-free.</strong> Tap Focus for a clean full-screen view, then press Escape to leave.</li>
+					<li><strong>Take a break.</strong> When the timer finishes, step away for five minutes before the next block.</li>
+				</ol>
+
+				<h2>Made for the Pomodoro Technique</h2>
+				<p>
+					The Pomodoro Technique is one of the most popular study methods: work in a single-minded burst, then rest.
+					The classic rhythm is 25 minutes of focus followed by a 5-minute break, repeated four times before a longer
+					break. The default 25:00 on this page is tuned for that cycle.
+				</p>
+				<p>
+					If 25 minutes feels short, switch to the 45 or 60-minute presets. If you are building the habit, start with 15
+					minutes. The best block length is the one you will actually finish.
+				</p>
+
+				<h2>Why students use Studytimer4you</h2>
+				<ul>
+					<li><strong>Nothing to install.</strong> It runs in your browser on desktop, tablet, and phone.</li>
+					<li><strong>No account, no ads.</strong> There is no sign-up wall between you and a study session.</li>
+					<li><strong>Distraction-free focus mode.</strong> Hides the interface and keeps the screen awake where supported.</li>
+					<li><strong>Accurate in the background.</strong> Switching tabs does not drift the countdown.</li>
+					<li><strong>A clock and stopwatch too.</strong> One calm interface for every kind of study timing.</li>
+				</ul>
+
+				<h2>More free study tools</h2>
+				<div class="tool-links">
+					<a href="/stopwatch/">Online stopwatch</a>
+					<a href="/clock/">Online clock</a>
+					<a href="/guides/">Study guides</a>
 				</div>
 
-				<div class="display-settings">
-					<DisplayFontPicker />
-				</div>
+				<Faq items={faqs} />
 			</div>
-		</main>
+		</section>
+	</main>
 
-		<div class="focus-controls" id="focus-controls" hidden>
-			<button class="focus-action" id="focus-run" type="button" aria-label="Pause timer">
-				<svg class="focus-icon focus-icon-pause" viewBox="0 0 24 24" aria-hidden="true">
-					<rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"></rect>
-					<rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"></rect>
-				</svg>
-				<svg class="focus-icon focus-icon-play" viewBox="0 0 24 24" aria-hidden="true">
-					<path d="M7 4.5v15l13-7.5z" fill="currentColor"></path>
-				</svg>
-				<span id="focus-run-label">Pause</span>
-			</button>
-		</div>
-
-		<div class="focus-hint" id="focus-hint">Esc to exit · Space to pause</div>
-	</div>
-
-	<DurationDialog />
-	<div class="sr-only" id="status" role="status" aria-live="polite"></div>
-
-	<script>
-		import '../scripts/app';
-	</script>
+	<Footer />
 </Layout>

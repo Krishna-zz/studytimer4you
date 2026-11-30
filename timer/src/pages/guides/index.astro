@@ -1,0 +1,77 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbSchema } from '../../lib/seo';
+import '../../styles/prose.css';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+
+const title = 'Study Guides — Focus, Memory & Study Techniques | Studytimer4you';
+const description =
+	'Practical, evidence-based guides on the Pomodoro Technique, focusing while studying, improving memory, and study methods that actually work.';
+
+const jsonLd = [
+	breadcrumbSchema([
+		{ name: 'Home', path: '/' },
+		{ name: 'Guides', path: '/guides/' },
+	]),
+	{
+		'@context': 'https://schema.org',
+		'@type': 'CollectionPage',
+		name: 'Study guides',
+		description,
+		url: new URL('/guides/', Astro.site ?? 'https://studytimer4you.com').href,
+		hasPart: guides.map((guide) => ({
+			'@type': 'Article',
+			headline: guide.data.title,
+			url: new URL(`/guides/${guide.id}/`, Astro.site ?? 'https://studytimer4you.com').href,
+		})),
+	},
+];
+---
+<Layout title={title} description={description} bodyClass="page-article" jsonLd={jsonLd}>
+	<main class="article">
+		<nav class="breadcrumbs" aria-label="Breadcrumb">
+			<a href="/">Home</a>
+			<span aria-hidden="true">/</span>
+			<span>Guides</span>
+		</nav>
+
+		<header class="article-head">
+			<p class="eyebrow">GUIDES</p>
+			<h1>Study better, not just longer</h1>
+			<p class="lede">
+				Short, practical guides to the methods that hold up: focused blocks, honest self-testing, spaced review, and
+				a study environment that does not fight you.
+			</p>
+		</header>
+
+		<section aria-labelledby="all-guides">
+			<h2 id="all-guides" class="sr-only">All guides</h2>
+			<div class="guide-grid">
+				{
+					guides.map((guide) => (
+						<a class="guide-card" href={`/guides/${guide.id}/`}>
+							<h2>{guide.data.title}</h2>
+							<p>{guide.data.description}</p>
+							<span>Read the guide</span>
+						</a>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="article-cta">
+			<h2>Put it into practice</h2>
+			<p>Run a focused block right now with the free study timer — no sign-up, no ads.</p>
+			<div class="tool-links">
+				<a href="/">Start a study timer</a>
+				<a href="/stopwatch/">Open the stopwatch</a>
+				<a href="/clock/">Open the clock</a>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>

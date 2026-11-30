@@ -656,6 +656,27 @@
   }
 }
 
+/*
+ * Portrait focus (clock): the face is sized to fill the viewport width, so
+ * there is no room left for the seconds to sit beside it — they would spill
+ * off the edge. Set them beneath the time instead, small and wide-tracked, so
+ * they read as an accent rather than a clipped afterthought.
+ */
+@media (orientation: portrait) and (max-width: 680px) {
+  .focus-mode [data-view="clock"] .clock-hero {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .focus-mode [data-view="clock"] .clock-seconds {
+    font-size: clamp(0.85rem, 4vw, 1.35rem);
+    letter-spacing: 0.3em;
+    /* Cancel the trailing track so the digits stay optically centred. */
+    margin-right: -0.3em;
+    opacity: 0.75;
+  }
+}
+
 @media (max-width: 480px) {
   .focus-label {
     display: none;

@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/AppShell.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import { webAppSchema, faqSchema, breadcrumbSchema } from '../lib/seo';
+
+const title = 'Online Stopwatch — Free Millisecond Stopwatch | Studytimer4you';
+const description =
+	'A free online stopwatch with millisecond precision. Start, pause, and reset instantly — ideal for study sessions, workouts, cooking, and timing any task.';
+
+const faqs = [
+	{
+		q: 'Is this online stopwatch free?',
+		a: 'Yes. It is completely free, needs no account, and shows no ads. Just open the page and press Start.',
+	},
+	{
+		q: 'How precise is the stopwatch?',
+		a: 'The display updates in hundredths of a second, and the elapsed time is calculated from accurate timestamps rather than a simple counter, so it stays precise over long sessions.',
+	},
+	{
+		q: 'Does the stopwatch keep running in the background?',
+		a: 'Yes. If you switch tabs or minimise the window, the stopwatch keeps counting based on the time it started.',
+	},
+	{
+		q: 'Can I pause and resume the stopwatch?',
+		a: 'Yes. Press Space or the Start button to pause, then press again to resume from the same elapsed time. Press R or the reset button to return to zero.',
+	},
+	{
+		q: 'What can I use a stopwatch for while studying?',
+		a: 'Use it to time practice questions, track how long a past paper takes, measure reading sprints, or keep a record of total study time without the pressure of a countdown.',
+	},
+];
+
+const jsonLd = [
+	webAppSchema({
+		name: 'Studytimer4you — Online Stopwatch',
+		description,
+		path: '/stopwatch/',
+		features: [
+			'Millisecond-precision elapsed time',
+			'Start, pause, and reset',
+			'Keyboard shortcuts',
+			'No sign-up and no ads',
+		],
+	}),
+	faqSchema(faqs),
+	breadcrumbSchema([
+		{ name: 'Home', path: '/' },
+		{ name: 'Stopwatch', path: '/stopwatch/' },
+	]),
+];
+---
+<Layout title={title} description={description} bodyClass="page-tool" jsonLd={jsonLd}>
+	<main id="main">
+		<AppShell mode="stopwatch" />
+
+		<section class="page-content" aria-labelledby="page-title">
+			<div class="container">
+				<p class="eyebrow">STOPWATCH</p>
+				<h1 id="page-title">Online Stopwatch</h1>
+				<p class="lede">
+					A clean, millisecond-accurate stopwatch for timing anything. Start, pause, and reset with one tap — or
+					keep both hands on your work and use the keyboard.
+				</p>
+
+				<h2>How to use the online stopwatch</h2>
+				<ol>
+					<li><strong>Start.</strong> Press Start or hit Space to begin counting up from zero.</li>
+					<li><strong>Pause.</strong> Press Space again to freeze the elapsed time.</li>
+					<li><strong>Resume.</strong> Press Space once more to continue from where you paused.</li>
+					<li><strong>Reset.</strong> Press R or the reset button to return to 00:00.00.</li>
+				</ol>
+
+				<h2>When to use a stopwatch instead of a timer</h2>
+				<p>
+					A countdown timer creates a deadline. A stopwatch measures what actually happened. That makes it the better
+					tool when you are practising rather than performing.
+				</p>
+				<ul>
+					<li><strong>Exam practice.</strong> Time each question to learn your real pace.</li>
+					<li><strong>Reading sprints.</strong> See how long a chapter actually takes.</li>
+					<li><strong>Pomodoro tracking.</strong> Count total focused minutes across the day.</li>
+					<li><strong>Workouts and chores.</strong> Time intervals, sets, or tasks without a countdown.</li>
+				</ul>
+
+				<h2>Precision that survives background tabs</h2>
+				<p>
+					Many browser stopwatches drift when the tab is hidden. This one calculates elapsed time from the moment you
+					started, so the number you return to is the number that is correct.
+				</p>
+
+				<h2>More free study tools</h2>
+				<div class="tool-links">
+					<a href="/">Study timer</a>
+					<a href="/clock/">Online clock</a>
+					<a href="/guides/">Study guides</a>
+				</div>
+
+				<Faq items={faqs} />
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>

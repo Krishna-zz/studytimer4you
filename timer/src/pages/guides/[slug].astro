@@ -1,0 +1,83 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection, render } from 'astro:content';
+import { articleSchema, breadcrumbSchema } from '../../lib/seo';
+import '../../styles/prose.css';
+
+export async function getStaticPaths() {
+	const guides = await getCollection('guides');
+	return guides.map((guide) => ({
+		params: { slug: guide.id },
+		props: { guide },
+	}));
+}
+
+const { guide } = Astro.props;
+const { Content } = await render(guide);
+
+const path = `/guides/${guide.id}/`;
+const updated = guide.data.updated ?? guide.data.date;
+const words = guide.body?.trim().split(/\s+/).length ?? 0;
+const minutes = Math.max(1, Math.round(words / 220));
+
+const jsonLd = [
+	articleSchema({
+		headline: guide.data.title,
+		description: guide.data.description,
+		path,
+		datePublished: guide.data.date.toISOString(),
+		dateModified: updated.toISOString(),
+	}),
+	breadcrumbSchema([
+		{ name: 'Home', path: '/' },
+		{ name: 'Guides', path: '/guides/' },
+		{ name: guide.data.title, path },
+	]),
+];
+---
+<Layout
+	title={`${guide.data.title} | Studytimer4you`}
+	description={guide.data.description}
+	ogType="article"
+	bodyClass="page-article"
+	jsonLd={jsonLd}
+>
+	<main class="article">
+		<nav class="breadcrumbs" aria-label="Breadcrumb">
+			<a href="/">Home</a>
+			<span aria-hidden="true">/</span>
+			<a href="/guides/">Guides</a>
+			<span aria-hidden="true">/</span>
+			<span>{guide.data.title}</span>
+		</nav>
+
+		<header class="article-head">
+			<p class="eyebrow">STUDY GUIDE</p>
+			<h1>{guide.data.title}</h1>
+			<p class="lede">{guide.data.description}</p>
+			<p class="article-meta">
+				<time datetime={guide.data.date.toISOString()}>
+					{guide.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+				</time>
+				· {minutes} min read
+			</p>
+		</header>
+
+		<article class="prose">
+			<Content />
+		</article>
+
+		<section class="article-cta">
+			<h2>Ready for a focused block?</h2>
+			<p>Use the free study timer for a 25-minute Pomodoro, or time your session with the stopwatch.</p>
+			<div class="tool-links">
+				<a href="/">Start the study timer</a>
+				<a href="/stopwatch/">Open the stopwatch</a>
+				<a href="/guides/">All study guides</a>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>

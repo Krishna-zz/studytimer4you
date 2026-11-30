@@ -18,6 +18,7 @@ export type SoundCue =
   | "focus-out"
   | "tick"
   | "type"
+  | "sound-on"
   | "complete";
 
 export type TickVariant =
@@ -282,17 +283,20 @@ export function playTick() {
 }
 
 const cues: Record<SoundCue, (c: AudioContext) => void> = {
+  // Start/pause and presets follow the tick chosen in the sound lab.
   start: scheduleTick,
   pause: scheduleTick,
-  reset: scheduleTick,
-  set: scheduleTick,
   preset: scheduleTick,
-  apply: scheduleTick,
-  mode: scheduleTick,
-  "focus-in": scheduleTick,
-  "focus-out": scheduleTick,
   tick: scheduleTick,
-  type: scheduleTick,
+  // Fixed per-action sounds.
+  reset: (c) => tickCues.confirm(c),
+  set: (c) => tickCues.watch(c),
+  apply: (c) => tickCues.confirm(c),
+  mode: (c) => tickCues.watch(c),
+  "focus-in": (c) => tickCues.bubble(c),
+  "focus-out": (c) => tickCues.bubble(c),
+  type: (c) => tickCues.glass(c),
+  "sound-on": (c) => tickCues.glass(c),
   complete(c) {
     const notes = [
       { freq: 659.25, at: 0, duration: 0.5, gain: 0.075 },

@@ -1,28 +1,89 @@
 ---
 import '../styles/tokens.css';
 import '../styles/app.css';
----
+import '../styles/content.css';
+import { SITE_NAME } from '../lib/seo';
 
+interface Props {
+	title: string;
+	description: string;
+	ogImage?: string;
+	ogType?: 'website' | 'article';
+	noindex?: boolean;
+	jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+	bodyClass?: string;
+}
+
+const {
+	title,
+	description,
+	ogImage = '/og.png',
+	ogType = 'website',
+	noindex = false,
+	jsonLd,
+	bodyClass = '',
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://studytimer4you.com');
+const canonical = new URL(Astro.url.pathname, site).href;
+const image = new URL(ogImage, site).href;
+const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const fontStylesheet =
+	'https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap';
+---
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="A quiet, precise timer, clock, and stopwatch for focused study." />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		{
+			noindex ? (
+				<meta name="robots" content="noindex, follow" />
+			) : (
+				<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+			)
+		}
 		<meta name="theme-color" content="#050505" />
+		<meta name="color-scheme" content="dark" />
+		<meta name="author" content={SITE_NAME} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" href="/favicon.ico" sizes="any" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/manifest.webmanifest" />
+		<link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Studytimer4you</title>
+
+		<meta property="og:type" content={ogType} />
+		<meta property="og:site_name" content={SITE_NAME} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={image} />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Studytimer4you — free online study timer, stopwatch and clock" />
+		<meta property="og:locale" content="en_US" />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={image} />
+		<meta name="twitter:image:alt" content="Studytimer4you — free online study timer" />
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
-			rel="stylesheet"
-		/>
+		<link rel="preload" as="style" href={fontStylesheet} />
+		<link rel="stylesheet" href={fontStylesheet} media="print" onload="this.media='all'" />
+		<noscript><link rel="stylesheet" href={fontStylesheet} /></noscript>
+
+		{schemas.map((schema) => <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />)}
+		<slot name="head" />
 	</head>
-	<body>
+	<body class={bodyClass}>
 		<slot />
 	</body>
 </html>
