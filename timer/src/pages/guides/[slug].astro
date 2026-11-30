@@ -37,9 +37,11 @@ const jsonLd = [
 ];
 ---
 <Layout
-	title={`${guide.data.title} | Studytimer4you`}
+	title={`${guide.data.seoTitle ?? guide.data.title} | Studytimer4you`}
 	description={guide.data.description}
 	ogType="article"
+	publishedTime={guide.data.date.toISOString()}
+	modifiedTime={updated.toISOString()}
 	bodyClass="page-article"
 	jsonLd={jsonLd}
 >

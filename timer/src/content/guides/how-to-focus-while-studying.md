@@ -1,5 +1,6 @@
 ---
 title: How to focus while studying — a realistic guide
+seoTitle: How to Focus While Studying
 description: Practical ways to protect your attention while studying, from preparing your environment to handling the moment your focus breaks.
 date: 2026-11-30
 order: 2
