@@ -2,6 +2,10 @@
 title: How to improve memory for studying — what actually works
 seoTitle: How to Improve Memory for Study
 description: A practical guide to active recall, spaced repetition, sleep, and the study habits that make information stick instead of fading.
+tldr:
+  - Re-reading feels like learning; retrieval proves it. Close the book and write what you remember.
+  - "Space the tests: next day, day three, day seven, day twenty-one."
+  - Sleep is part of the method, not a reward for finishing it.
 date: 2026-11-30
 order: 3
 ---

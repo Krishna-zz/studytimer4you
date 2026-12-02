@@ -9,11 +9,11 @@ body.page-article {
 
 .page-content {
   border-top: 1px solid var(--line);
-  padding: clamp(3rem, 8vw, 6rem) 0 clamp(4rem, 10vw, 8rem);
+  padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(4rem, 10vw, 8rem);
 }
 
 .container {
-  width: min(100% - 2.5rem, 60rem);
+  width: min(100% - 2.5rem, 58rem);
   margin-inline: auto;
 }
 
@@ -25,55 +25,156 @@ body.page-article {
 .page-content h1,
 .article h1 {
   margin: 0;
-  font-size: clamp(2rem, 6vw, 3.4rem);
+  font-size: clamp(2.1rem, 5.4vw, 3.3rem);
   font-weight: 400;
-  letter-spacing: -0.05em;
-  line-height: 1.02;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  text-wrap: balance;
 }
 
 .page-content h2,
 .article h2 {
-  margin: 3rem 0 1rem;
-  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  margin: 3.4rem 0 1rem;
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.028em;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 .page-content h3,
 .article h3 {
-  margin: 2rem 0 0.6rem;
-  font-size: 1.1rem;
+  margin: 2.2rem 0 0.6rem;
+  font-size: 1.05rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .page-content p,
 .article p,
 .page-content li {
-  color: #c9c9c3;
-  line-height: 1.75;
-  font-size: 1rem;
+  color: #c7c7c1;
+  line-height: 1.8;
+  font-size: 1.02rem;
 }
 
 .lede {
-  max-width: 42rem;
-  margin: 1.2rem 0 0;
-  color: var(--muted) !important;
-  font-size: clamp(1.02rem, 2vw, 1.18rem) !important;
+  max-width: 40rem;
+  margin: 1.35rem 0 0;
+  color: #a7a7a1 !important;
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem) !important;
+  line-height: 1.65 !important;
 }
 
 .page-content ul,
 .page-content ol {
-  padding-left: 1.25rem;
+  padding-left: 1.15rem;
 }
 
 .page-content li + li {
-  margin-top: 0.5rem;
+  margin-top: 0.55rem;
 }
 
 .page-content a,
 .article a {
   color: var(--accent);
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+}
+
+.page-content a:hover,
+.article a:hover {
+  color: #eef3e7;
+}
+
+/* --------------------------------------------------------- quickstart box */
+
+.quickstart {
+  margin-top: clamp(2.4rem, 5vw, 3.4rem);
+  padding: 1.5rem 1.6rem 1.45rem;
+  border: 1px solid var(--line-bright);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #0d0e0c 0%, var(--surface) 100%);
+}
+
+.quickstart .eyebrow {
+  margin: 0 0 0.9rem;
+  color: var(--accent);
+}
+
+.quickstart ol {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quickstart li {
+  position: relative;
+  padding-left: 1.55rem;
+  color: #cfcfc9;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.quickstart li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.75;
+}
+
+.quickstart strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------- scenarios */
+
+.scenario-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin-top: 1.75rem;
+}
+
+.scenario-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.35rem 1.35rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.scenario-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: -0.015em;
+}
+
+.scenario-card p {
+  margin: 0;
+  color: #b3b3ad;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.scenario-card a {
+  margin-top: auto;
+  padding-top: 0.7rem;
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
+.scenario-card a:hover {
+  text-decoration: underline;
 }
 
 /* ------------------------------------------------------------- tool links */
@@ -102,14 +203,74 @@ body.page-article {
   background: var(--surface-raised);
 }
 
+/* ------------------------------------------------------------ about strip */
+
+.about-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 4rem;
+  padding: 2rem;
+  border: 1px solid var(--line-bright);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.about-strip h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.about-strip p {
+  max-width: 34rem;
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.about-strip .tool-links {
+  margin-top: 0;
+}
+
+/* -------------------------------------------------------------- principles */
+
+.principle-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  margin-top: 1.75rem;
+}
+
+.principle {
+  padding: 1.3rem 0 0;
+  border-top: 1px solid var(--line-bright);
+}
+
+.principle h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+}
+
+.principle p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
 /* -------------------------------------------------------------------- FAQ */
 
 .faq {
   margin-top: 3.5rem;
+  counter-reset: faq;
 }
 
 .faq-item {
   border-top: 1px solid var(--line);
+  counter-increment: faq;
 }
 
 .faq-item:last-child {
@@ -117,8 +278,9 @@ body.page-article {
 }
 
 .faq-item summary {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr) auto;
+  align-items: baseline;
   gap: 1rem;
   padding: 1.05rem 0;
   cursor: pointer;
@@ -127,12 +289,26 @@ body.page-article {
   font-weight: 500;
 }
 
+.faq-question {
+  min-width: 0;
+}
+
+.faq-item summary::before {
+  content: counter(faq, decimal-leading-zero);
+  flex: none;
+  color: #5c5c57;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
 .faq-item summary::-webkit-details-marker {
   display: none;
 }
 
 .faq-item summary::after {
   content: "+";
+  flex: none;
   color: var(--muted);
   font-size: 1.1rem;
   line-height: 1;
@@ -140,13 +316,15 @@ body.page-article {
 
 .faq-item[open] summary::after {
   content: "–";
+  color: var(--accent);
 }
 
 .faq-item p {
-  max-width: 46rem;
+  max-width: 44rem;
   margin: 0 0 1.15rem;
+  padding-left: 2.4rem;
   color: #b6b6b0;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 /* ----------------------------------------------------------------- footer */
@@ -187,6 +365,16 @@ body.page-article {
   font-size: 0.72rem;
 }
 
+@media (max-width: 640px) {
+  .site-footer nav {
+    gap: 0.6rem 0.9rem;
+  }
+
+  .site-footer a {
+    font-size: 0.76rem;
+  }
+}
+
 /* -------------------------------------------------------------- app tweaks */
 
 a.wordmark {
@@ -225,11 +413,18 @@ a.mode-item {
   background: var(--surface);
 }
 
+.guide-card-num {
+  color: #6f6f6a;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+}
+
 .guide-card h2 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 500;
   letter-spacing: -0.02em;
+  line-height: 1.3;
 }
 
 .guide-card p {
@@ -239,12 +434,24 @@ a.mode-item {
   line-height: 1.6;
 }
 
-.guide-card span {
+.guide-card-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
   margin-top: auto;
-  color: var(--accent);
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  color: #8a8a85;
   font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+}
+
+.guide-card-meta span:last-child {
+  color: var(--accent);
+}
+
+.guide-card:hover .guide-card-meta span:last-child {
+  color: #eef3e7;
 }
 
 /* -------------------------------------------------------------------- 404 */

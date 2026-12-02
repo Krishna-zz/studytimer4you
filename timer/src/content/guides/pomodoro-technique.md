@@ -2,6 +2,10 @@
 title: The Pomodoro Technique — a practical guide for students
 seoTitle: Pomodoro Technique for Students
 description: How the Pomodoro Technique works, why 25-minute blocks help you focus, and how to adapt the method when a single Pomodoro is not enough.
+tldr:
+  - Pick one task and set 25 minutes. That is the whole method.
+  - "Protect the block: phone out of reach, one tab, a scrap of paper for stray thoughts."
+  - Stop when it rings and take a real five-minute break away from a screen.
 date: 2026-11-30
 order: 1
 ---

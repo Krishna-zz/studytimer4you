@@ -1,0 +1,100 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import { breadcrumbSchema } from '../lib/seo';
+import '../styles/prose.css';
+
+const title = 'About Studytimer4you — a quiet study timer';
+const description =
+	'Why Studytimer4you exists: a small, free study timer with no account, no ads, and no dashboards competing for your attention.';
+
+const jsonLd = breadcrumbSchema([
+	{ name: 'Home', path: '/' },
+	{ name: 'About', path: '/about/' },
+]);
+---
+<Layout title={title} description={description} bodyClass="page-article" jsonLd={jsonLd}>
+	<main class="article">
+		<nav class="breadcrumbs" aria-label="Breadcrumb">
+			<a href="/">Home</a>
+			<span aria-hidden="true">/</span>
+			<span>About</span>
+		</nav>
+
+		<header class="article-head">
+			<p class="eyebrow">ABOUT STUDYTIMER4YOU</p>
+			<h1>A timer that gets out of the way.</h1>
+			<p class="lede">
+				Most study timers are either buried inside a productivity app or loud enough to become the distraction.
+				This one is deliberately small: a countdown, a stopwatch, a clock, and nothing asking for your email.
+			</p>
+		</header>
+
+		<section class="prose">
+			<h2>Why it exists</h2>
+			<p>
+				Studytimer4you started with a simple annoyance: every free timer wanted something first. An account, a
+				tour, a notification permission, a subscription to unlock the useful part. The actual job — start a
+				25-minute block — was somewhere behind all of it.
+			</p>
+			<p>
+				So this site is built the other way around. The timer is the first thing you see. There is no dashboard,
+				no streak to protect, and no score to keep. You open the page, pick a length, and start. When you are done,
+				you close the tab.
+			</p>
+			<p>
+				That is also why there is no account. Nothing here needs to know who you are, and none of your sessions
+				are sent to a server.
+			</p>
+
+			<h2>Three things it tries to get right</h2>
+			<div class="principle-grid">
+				<div class="principle">
+					<h3>One job at a time</h3>
+					<p>
+						The timer counts down. The stopwatch counts up. The clock tells the time. They do not try to be a
+						planner, a habit tracker, or a social feed.
+					</p>
+				</div>
+				<div class="principle">
+					<h3>Quiet by default</h3>
+					<p>
+						Dark, low-contrast, no celebration animations. The interface should fade out while you work and be
+						there when you look back.
+					</p>
+				</div>
+				<div class="principle">
+					<h3>Free without a catch</h3>
+					<p>
+						No ads, no sign-up, no premium tier. If a tool is on this site, it is fully usable as it is.
+					</p>
+				</div>
+			</div>
+
+			<h2>What it will not do</h2>
+			<ul>
+				<li>Send you streak reminders or guilt you into studying.</li>
+				<li>Sell your attention to ads or sponsored study tips.</li>
+				<li>Ask you to make an account to use a timer.</li>
+				<li>Pretend there is one correct way to study.</li>
+			</ul>
+			<p>
+				The Pomodoro Technique is the default because it is a useful place to start, not because 25 minutes is
+				sacred. If a different length works better for your subject, set it. The best block is the one you will
+				actually finish.
+			</p>
+		</section>
+
+		<section class="article-cta">
+			<h2>Enough about the site</h2>
+			<p>Pick a length, press start, and get one thing done. That is the whole point.</p>
+			<div class="tool-links">
+				<a href="/">Start the study timer</a>
+				<a href="/guides/">Read the study guides</a>
+				<a href="/stopwatch/">Open the stopwatch</a>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>

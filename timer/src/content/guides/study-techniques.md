@@ -2,6 +2,10 @@
 title: Study techniques that actually work — a student's shortlist
 seoTitle: Study Techniques That Work
 description: Retrieval practice, spaced repetition, interleaving, and past papers — the study methods with the best evidence, and how to use them.
+tldr:
+  - "Pick two methods, not six: retrieval practice and spaced repetition."
+  - Test before you feel ready; the failed attempt is where the learning happens.
+  - Practise the format you will be graded in, and mark it honestly.
 date: 2026-11-30
 order: 4
 ---

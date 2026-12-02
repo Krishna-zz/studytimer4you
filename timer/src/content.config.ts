@@ -7,6 +7,7 @@ const guides = defineCollection({
 		title: z.string(),
 		seoTitle: z.string().optional(),
 		description: z.string(),
+		tldr: z.array(z.string()).optional(),
 		date: z.coerce.date(),
 		updated: z.coerce.date().optional(),
 		order: z.number(),

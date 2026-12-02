@@ -13,7 +13,7 @@ const { items, title = 'Frequently asked questions' } = Astro.props;
 	{
 		items.map(({ q, a }) => (
 			<details class="faq-item">
-				<summary>{q}</summary>
+				<summary><span class="faq-question">{q}</span></summary>
 				<p>{a}</p>
 			</details>
 		))

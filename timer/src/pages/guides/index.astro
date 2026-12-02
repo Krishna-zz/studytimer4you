@@ -5,7 +5,12 @@ import { getCollection } from 'astro:content';
 import { breadcrumbSchema } from '../../lib/seo';
 import '../../styles/prose.css';
 
-const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const guides = (await getCollection('guides'))
+	.sort((a, b) => a.data.order - b.data.order)
+	.map((guide) => ({
+		...guide,
+		minutes: Math.max(1, Math.round((guide.body?.trim().split(/\s+/).length ?? 0) / 220)),
+	}));
 
 const title = 'Study Guides — Focus, Memory & Techniques | Studytimer4you';
 const description =
@@ -39,11 +44,11 @@ const jsonLd = [
 		</nav>
 
 		<header class="article-head">
-			<p class="eyebrow">GUIDES</p>
-			<h1>Study better, not just longer</h1>
+			<p class="eyebrow">STUDY GUIDES</p>
+			<h1>Study better, not longer.</h1>
 			<p class="lede">
-				Short, practical guides to the methods that hold up: focused blocks, honest self-testing, spaced review, and
-				a study environment that does not fight you.
+				Four short, honest guides to the parts of studying that are actually learnable: starting, focusing,
+				remembering, and practising the way you will be tested. No 47-step systems. Pick one and try it this week.
 			</p>
 		</header>
 
@@ -51,11 +56,15 @@ const jsonLd = [
 			<h2 id="all-guides" class="sr-only">All guides</h2>
 			<div class="guide-grid">
 				{
-					guides.map((guide) => (
+					guides.map((guide, index) => (
 						<a class="guide-card" href={`/guides/${guide.id}/`}>
+							<span class="guide-card-num">{String(index + 1).padStart(2, '0')} / GUIDE</span>
 							<h2>{guide.data.title}</h2>
 							<p>{guide.data.description}</p>
-							<span>Read the guide</span>
+							<div class="guide-card-meta">
+								<span>{guide.minutes} min read</span>
+								<span>Read →</span>
+							</div>
 						</a>
 					))
 				}
@@ -63,10 +72,13 @@ const jsonLd = [
 		</section>
 
 		<section class="article-cta">
-			<h2>Put it into practice</h2>
-			<p>Run a focused block right now with the free study timer — no sign-up, no ads.</p>
+			<h2>Put one of them to work</h2>
+			<p>
+				Reading about focus is still not focusing. Set a 25-minute block and test it on real work — the timer is
+				free, and there is nothing to sign up for.
+			</p>
 			<div class="tool-links">
-				<a href="/">Start a study timer</a>
+				<a href="/">Start a study block</a>
 				<a href="/stopwatch/">Open the stopwatch</a>
 				<a href="/clock/">Open the clock</a>
 			</div>

@@ -2,6 +2,10 @@
 title: How to focus while studying — a realistic guide
 seoTitle: How to Focus While Studying
 description: Practical ways to protect your attention while studying, from preparing your environment to handling the moment your focus breaks.
+tldr:
+  - Starting is the hard part. Lower the first minute, set a timer, and allow a bad first block.
+  - "Make distraction inconvenient, not impossible: phone in another room, tabs closed, badges off."
+  - Decide the task and its finish line before you sit down.
 date: 2026-11-30
 order: 2
 ---

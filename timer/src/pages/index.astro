@@ -11,28 +11,28 @@ const description =
 
 const faqs = [
 	{
-		q: 'Is this study timer free?',
-		a: 'Yes. Studytimer4you is completely free to use, with no account, no sign-up, and no ads. Open the page and start a session.',
+		q: 'Is this study timer really free?',
+		a: 'Yes. Every tool on the site is free, with no account and no ads. Open the page, pick a length, and press Start. There is nothing to unlock later.',
 	},
 	{
 		q: 'Does the timer keep running if I switch tabs or lock my screen?',
-		a: 'Yes. The countdown is based on timestamps, so it stays accurate when you change tabs or minimise the window. In focus mode the site also asks the browser to keep the screen awake where that is supported.',
+		a: 'Yes. The countdown runs on real time, so it stays accurate when you switch tabs, lock your phone, or come back ten minutes later. In Focus mode it also asks the browser to keep the screen awake where that is supported.',
 	},
 	{
-		q: 'What is the Pomodoro Technique?',
-		a: 'The Pomodoro Technique splits work into focused blocks, usually 25 minutes, followed by a 5-minute break. After four rounds you take a longer break. The 25-minute preset on this page is built for exactly that rhythm.',
+		q: 'What if 25 minutes is the wrong length?',
+		a: 'Then change it. Use Set time for anything from one second to 99 hours, or pick a 5, 15, 45, 60, or 90-minute preset. Fifteen minutes is a good starting block; 45 or 60 suits essays and problem sets.',
 	},
 	{
-		q: 'Can I set a custom duration?',
-		a: 'Yes. Use the Set time button to enter any duration in hours, minutes, and seconds, or pick one of the presets from 5 to 90 minutes. The timer supports up to 99 hours.',
+		q: 'Does it work offline?',
+		a: 'Once the page has loaded, yes. The countdown, stopwatch, and clock keep working if your connection drops. You just need to leave the page open.',
 	},
 	{
-		q: 'Does the timer work offline?',
-		a: 'Once the page has loaded, the timer continues to run without an internet connection. You can keep using the countdown, stopwatch, and clock even if your connection drops.',
+		q: 'What are the keyboard shortcuts?',
+		a: 'Space starts or pauses, R resets, F opens Focus mode, and 1, 2, or 3 switches between the timer, clock, and stopwatch. Escape leaves Focus mode.',
 	},
 	{
-		q: 'Are there keyboard shortcuts?',
-		a: 'Yes. Press Space to start or pause, R to reset, F for focus mode, and 1, 2, or 3 to switch between the timer, clock, and stopwatch. Press Escape to leave focus mode.',
+		q: 'Do I have to use the Pomodoro Technique?',
+		a: 'No. The 25/5 rhythm is a useful default, not a rule. If it does not fit how you study, set your own length or use the stopwatch to measure what actually works.',
 	},
 ];
 
@@ -60,40 +60,73 @@ const jsonLd = [
 
 		<section class="page-content" aria-labelledby="page-title">
 			<div class="container">
-				<p class="eyebrow">STUDY TIMER</p>
-				<h1 id="page-title">Online Study Timer</h1>
+				<p class="eyebrow">FREE ONLINE STUDY TIMER</p>
+				<h1 id="page-title">Start before you feel ready.</h1>
 				<p class="lede">
-					A quiet, precise study timer for deep work. Pick a preset, press start, and let the countdown keep you
-					honest — with a full-screen focus mode that hides everything else.
+					A quiet study timer for the moment you would rather put off. Set a block, press start, and let the
+					countdown carry the decision — no sign-up, no ads, no motivational speech.
 				</p>
 
-				<h2>How to use the study timer</h2>
-				<ol>
-					<li><strong>Choose a duration.</strong> Keep the 25-minute default or open Set time to enter your own.</li>
-					<li><strong>Start the countdown.</strong> Press Start or hit Space. The display stays accurate in any tab.</li>
-					<li><strong>Go distraction-free.</strong> Tap Focus for a clean full-screen view, then press Escape to leave.</li>
-					<li><strong>Take a break.</strong> When the timer finishes, step away for five minutes before the next block.</li>
-				</ol>
+				<div class="quickstart">
+					<p class="eyebrow">THE 30-SECOND VERSION</p>
+					<ol>
+						<li>
+							<strong>Pick a block.</strong> 25 minutes is the default. Choose 15 if starting feels heavy, or 45–60
+							for essays and problem sets.
+						</li>
+						<li>
+							<strong>Press Start.</strong> Or hit Space. The countdown stays honest if you switch tabs or lock your
+							screen.
+						</li>
+						<li>
+							<strong>Use Focus when the room is loud.</strong> It hides everything but the numbers. Escape brings you
+							back.
+						</li>
+					</ol>
+				</div>
 
-				<h2>Made for the Pomodoro Technique</h2>
+				<h2>Pick the moment you are in</h2>
 				<p>
-					The Pomodoro Technique is one of the most popular study methods: work in a single-minded burst, then rest.
-					The classic rhythm is 25 minutes of focus followed by a 5-minute break, repeated four times before a longer
-					break. The default 25:00 on this page is tuned for that cycle.
+					Most study advice assumes a clean desk and a clear head. Real sessions start somewhere messier. Find the
+					situation that sounds like yours.
+				</p>
+				<div class="scenario-grid">
+					<div class="scenario-card">
+						<h3>You have two hours before an exam</h3>
+						<p>
+							Do not plan the whole night. Pick one past paper, set 45 minutes, and mark it honestly. Take ten minutes
+							away from the screen, then run another block on whatever you got wrong.
+						</p>
+						<a href="/">Run a 45-minute block</a>
+					</div>
+					<div class="scenario-card">
+						<h3>You keep reaching for your phone</h3>
+						<p>
+							Put it in another room. If you cannot, turn it face down and switch on Focus. Five minutes of a real
+							break beats five minutes of scrolling.
+						</p>
+						<a href="/guides/how-to-focus-while-studying/">Read the focus guide</a>
+					</div>
+					<div class="scenario-card">
+						<h3>You lose track of time while reading</h3>
+						<p>
+							Use the stopwatch instead of a countdown. Read for 20 minutes, stop, and write down what you remember
+							before you turn the page.
+						</p>
+						<a href="/stopwatch/">Open the stopwatch</a>
+					</div>
+				</div>
+
+				<h2>The 25/5 rhythm, without the lecture</h2>
+				<p>
+					Work for 25 minutes, rest for five, and repeat. That is the Pomodoro Technique, and the default here is
+					already set for it. The point is not the number — it is removing one decision from your afternoon.
 				</p>
 				<p>
-					If 25 minutes feels short, switch to the 45 or 60-minute presets. If you are building the habit, start with 15
-					minutes. The best block length is the one you will actually finish.
+					If 25 minutes feels short, use 45 or 60. If you are building the habit, start with 15. The best block length
+					is the one you will actually finish. Our <a href="/guides/pomodoro-technique/">practical Pomodoro guide</a>{' '}
+					covers the rest, including what to do when a block goes badly.
 				</p>
-
-				<h2>Why students use Studytimer4you</h2>
-				<ul>
-					<li><strong>Nothing to install.</strong> It runs in your browser on desktop, tablet, and phone.</li>
-					<li><strong>No account, no ads.</strong> There is no sign-up wall between you and a study session.</li>
-					<li><strong>Distraction-free focus mode.</strong> Hides the interface and keeps the screen awake where supported.</li>
-					<li><strong>Accurate in the background.</strong> Switching tabs does not drift the countdown.</li>
-					<li><strong>A clock and stopwatch too.</strong> One calm interface for every kind of study timing.</li>
-				</ul>
 
 				<h2>More free study tools</h2>
 				<div class="tool-links">
@@ -103,6 +136,19 @@ const jsonLd = [
 				</div>
 
 				<Faq items={faqs} />
+
+				<section class="about-strip" aria-labelledby="about-strip-title">
+					<div>
+						<h2 id="about-strip-title">Why this site exists</h2>
+						<p>
+							Most study timers are buried in a productivity app or loud enough to become the distraction. This one is
+							deliberately small: a countdown, a stopwatch, a clock, and nothing asking for your email.
+						</p>
+					</div>
+					<div class="tool-links">
+						<a href="/about/">About Studytimer4you</a>
+					</div>
+				</section>
 			</div>
 		</section>
 	</main>
