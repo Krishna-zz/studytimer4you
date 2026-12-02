@@ -33,7 +33,7 @@ const canonical = new URL(Astro.url.pathname, site).href;
 const image = new URL(ogImage, site).href;
 const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const fontStylesheet =
-	'https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap';
+	'https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap';
 ---
 <!doctype html>
 <html lang="en">

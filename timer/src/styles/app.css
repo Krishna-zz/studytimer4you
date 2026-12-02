@@ -233,6 +233,13 @@
   transform: translateY(-1px);
 }
 
+.study-help {
+  text-decoration: none;
+}
+.study-help svg {
+  flex: none;
+}
+
 .sound-toggle {
   justify-content: center;
 }
@@ -593,6 +600,20 @@
   }
   .chip-button {
     padding: 0.44rem 0.55rem;
+  }
+  /* Mobile keeps a single, obvious escape hatch: the study guides. */
+  .sound-toggle {
+    display: none;
+  }
+  .study-help {
+    width: 2.35rem;
+    height: 2.35rem;
+    padding: 0;
+    justify-content: center;
+    border-radius: 999px;
+  }
+  .study-help-label {
+    display: none;
   }
   /*
    * Size the numerals from the viewport width and the string length, so the

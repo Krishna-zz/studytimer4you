@@ -406,7 +406,7 @@ function updateWakeLock() {
   setWakeLock(active);
 }
 
-const FONTS = ["jetbrains", "dm-mono", "ibm-plex", "space-mono", "manrope", "sf-pro"];
+const FONTS = ["jetbrains", "dm-mono", "ibm-plex", "manrope", "sf-pro"];
 
 function applyFont(font: string) {
   const chosen = FONTS.includes(font) ? font : "jetbrains";
@@ -447,6 +447,29 @@ function updateDocumentTitle() {
 /* ------------------------------------------------------------- focus mode */
 
 let lastFocusRunState = "";
+let focusOrientationLocked = false;
+
+/**
+ * Resolve once the viewport is portrait again, or after a short timeout.
+ * Used on the way out of focus mode so the home view does not flash in the
+ * landscape layout while the device is still rotating back.
+ */
+function waitForPortrait(timeoutMs = 500) {
+  if (window.matchMedia("(orientation: portrait)").matches) return Promise.resolve();
+  return new Promise<void>((resolve) => {
+    const query = window.matchMedia("(orientation: portrait)");
+    const finish = () => {
+      window.clearTimeout(timer);
+      query.removeEventListener("change", onChange);
+      resolve();
+    };
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) finish();
+    };
+    const timer = window.setTimeout(finish, timeoutMs);
+    query.addEventListener("change", onChange);
+  });
+}
 
 /**
  * Focus mode hides the regular controls, so show a single tap target that
@@ -497,15 +520,39 @@ async function enterFocus() {
       // fullscreen can be blocked or unsupported (iOS) — CSS mode still applies
     }
   }
+  // On phones, focus mode is meant to be used sideways. Lock the screen to
+  // landscape so the display fills the long edge without the user rotating
+  // the device by hand. Locking requires the fullscreen call above.
+  if (coarse) {
+    try {
+      await screen.orientation.lock("landscape");
+      focusOrientationLocked = true;
+    } catch {
+      // Unsupported (iOS) or blocked — the portrait layout still works.
+      focusOrientationLocked = false;
+    }
+  }
   announce("Focus mode. Press Escape to exit.");
 }
 
 async function exitFocus() {
   lastStageTap = 0;
   playSound("focus-out");
+  focusHint.classList.remove("is-visible");
+  // Hand the screen back to the device first, so the normal portrait home view
+  // is already in place when fullscreen closes instead of flashing the
+  // landscape layout on the way out.
+  if (focusOrientationLocked) {
+    try {
+      screen.orientation.unlock();
+    } catch {
+      // Ignore browsers without the orientation API.
+    }
+    focusOrientationLocked = false;
+    await waitForPortrait();
+  }
   appShell.classList.remove("focus-mode");
   focusToggle.setAttribute("aria-pressed", "false");
-  focusHint.classList.remove("is-visible");
   if (document.fullscreenElement) {
     try {
       await document.exitFullscreen();
@@ -561,6 +608,8 @@ document.addEventListener("fullscreenchange", () => {
   if (!document.fullscreenElement && appShell.classList.contains("focus-mode")) {
     appShell.classList.remove("focus-mode");
     focusToggle.setAttribute("aria-pressed", "false");
+    focusHint.classList.remove("is-visible");
+    focusOrientationLocked = false;
   }
 });
 
