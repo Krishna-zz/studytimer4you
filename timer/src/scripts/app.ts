@@ -523,7 +523,7 @@ async function enterFocus() {
   // On phones, focus mode is meant to be used sideways. Lock the screen to
   // landscape so the display fills the long edge without the user rotating
   // the device by hand. Locking requires the fullscreen call above.
-  if (coarse) {
+  if (coarse && mode !== "clock") {
     try {
       await screen.orientation.lock("landscape");
       focusOrientationLocked = true;
