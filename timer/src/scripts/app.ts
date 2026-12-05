@@ -406,10 +406,10 @@ function updateWakeLock() {
   setWakeLock(active);
 }
 
-const FONTS = ["jetbrains", "dm-mono", "ibm-plex", "manrope", "sf-pro"];
+const FONTS = ["sf-pro", "jetbrains", "dm-mono", "ibm-plex", "manrope"];
 
 function applyFont(font: string) {
-  const chosen = FONTS.includes(font) ? font : "jetbrains";
+  const chosen = FONTS.includes(font) ? font : "sf-pro";
   [timerDisplay, clockDisplay, swDisplay].forEach((el) => {
     FONTS.forEach((f) => el.classList.remove(`font-${f}`));
     el.classList.add(`font-${chosen}`);
@@ -698,7 +698,7 @@ function announce(message: string) {
 /* -------------------------------------------------------------------- boot */
 
 function boot() {
-  applyFont(persisted.font ?? "jetbrains");
+  applyFont(persisted.font ?? "sf-pro");
   syncClockFormatButtons();
   setTickVariant(persisted.tick ?? "glass");
   syncSoundToggle();

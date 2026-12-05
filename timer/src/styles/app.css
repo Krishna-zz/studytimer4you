@@ -606,11 +606,15 @@
     display: none;
   }
   .study-help {
-    width: 2.35rem;
-    height: 2.35rem;
+    width: 2.05rem;
+    height: 2.05rem;
     padding: 0;
     justify-content: center;
     border-radius: 999px;
+  }
+  .study-help svg {
+    width: 1rem;
+    height: 1rem;
   }
   .study-help-label {
     display: none;
